@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 import streamlit as st
 import plotly.graph_objects as go
 import time
@@ -8,7 +10,6 @@ import os
 import io
 
 st.set_page_config(page_title="规培生正念解压站", layout="centered", page_icon="🧘‍♀️")
-
 
 def init_session_state():
     if "check_in_days" not in st.session_state:
@@ -26,7 +27,6 @@ def init_session_state():
     if "current_page" not in st.session_state:
         st.session_state["current_page"] = "首页"
 
-
 init_session_state()
 
 base_path = os.path.dirname(os.path.abspath(__file__))
@@ -35,15 +35,13 @@ BODY_AUDIO = os.path.join(base_path, "audio", "body.mp3")
 LISTEN_AUDIO = os.path.join(base_path, "audio", "listen.mp3")
 RELAX_AUDIO = os.path.join(base_path, "audio", "relax.mp3")
 
-
 def get_audio_bytes(file_path):
     try:
         with open(file_path, "rb") as f:
             return io.BytesIO(f.read())
     except Exception:
-        st.warning(f"⚠️ 音频文件加载失败:{os.path.basename(file_path)}，请检查文件是否存在")
+        st.warning(f"警告 音频文件加载失败：{os.path.basename(file_path)}，请检查文件是否存在")
         return None
-
 
 def show_home():
     st.markdown("""
@@ -78,16 +76,15 @@ def show_home():
     </div>
     """, unsafe_allow_html=True)
 
-
 def show_page_1():
     st.title("📋 情绪识别小助手")
     st.markdown("**遵义医科大学 · 规培生心理支持系统**")
     st.markdown("---")
 
     if "answers" not in st.session_state:
-        st.session_state.answers = ["完全不会"] * 16
+        st.session_state["answers"] = ["完全不会"] * 16
     if "submitted" not in st.session_state:
-        st.session_state.submitted = False
+        st.session_state["submitted"] = False
 
     phq9_questions = [
         "做事时提不起劲或没有兴趣", "感到心情低落、沮丧或绝望", "入睡困难、睡不安稳或睡眠过多",
@@ -116,7 +113,7 @@ def show_page_1():
         elif phq9 <= 14:
             return "🟠 中度情绪困扰", "情绪压力较大，建议主动找心理老师聊聊。"
         else:
-            return "🔴 重度情绪困扰", "你正在经历较大的情绪困难，请尽快联系心理健康中心:28643572"
+            return "🔴 重度情绪困扰", "你正在经历较大的情绪困难，请尽快联系心理健康中心：28643572"
 
     if not st.session_state.submitted:
         st.subheader("最近两周，以下情况出现的频率是？")
@@ -167,7 +164,6 @@ def show_page_1():
             st.session_state.answers = ["完全不会"] * 16
             st.session_state.submitted = False
             st.rerun()
-
 
 def show_page_2():
     st.title("🧘 规培间隙的放松")
@@ -285,7 +281,6 @@ def show_page_2():
                 "<div style='text-align:center;font-size:1.8em;padding:30px;color:#2e7d32;'>✅ 深度放松完成！愿你身心安稳 💛</div>",
                 unsafe_allow_html=True)
 
-
 def show_page_3():
     st.title("📝 工作情绪存档")
     st.markdown("**遵义医科大学 · 规培生心理支持系统**")
@@ -324,7 +319,6 @@ def show_page_3():
     else:
         st.info("还没有记录，快记下今天的心情吧！")
 
-
 def show_page_4():
     st.title("🌳 医护吐槽安全屋")
     st.markdown("**遵义医科大学 · 规培生心理支持系统**")
@@ -355,8 +349,7 @@ def show_page_4():
     else:
         st.markdown("*树洞还是空的，来写第一条吧...*")
     st.markdown("---")
-    st.markdown("**📌 温馨提示:如果你正在经历严重心理困扰，请拨打24小时心理援助热线:28643572**")
-
+    st.markdown("**📌 温馨提示：如果你正在经历严重心理困扰，请拨打24小时心理援助热线：28643572**")
 
 def show_page_5():
     st.title("📚 情绪急救科普册")
@@ -374,7 +367,6 @@ def show_page_5():
     for tip in tips:
         with st.expander(tip["title"]):
             st.markdown(tip["content"])
-
 
 def show_page_6():
     st.title("🏆 抗压升级日志")
@@ -415,7 +407,6 @@ def show_page_6():
     st.markdown("---")
     st.markdown("**📌 本系统仅供减压参考，不构成医学建议。持续困扰请咨询心理健康中心。**")
 
-
 page_map = {
     "首页": show_home,
     "📋 情绪识别小助手": show_page_1,
@@ -432,4 +423,4 @@ page_map.get(current, show_home)()
 st.markdown("---")
 if st.button("🏠 返回首页", key="btn_back_home_global", use_container_width=False):
     st.session_state.current_page = "首页"
-    st.rerun()
+    st.rerun()这个是两天前成功部署没有出错的代码

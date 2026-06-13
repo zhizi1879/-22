@@ -122,7 +122,7 @@ def show_home():
             """, unsafe_allow_html=True)
             if st.button("立即进入", key=f"home_btn_{idx}", use_container_width=True):
                 st.session_state.current_page = item["page"]
-                st.experimental_rerun()
+                st.rerun()
 
     st.markdown("---")
     st.markdown("""

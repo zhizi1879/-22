@@ -66,7 +66,7 @@ if not st.session_state.submitted:
 
     if st.button("提交测评", type="primary"):
         st.session_state.submitted = True
-        st.experimental_rerun()
+        st.rerun()
 else:
     total, cdrisc, career = calc_score(st.session_state.answers)
     level, suggestion = get_level(total)
@@ -108,7 +108,7 @@ else:
     if st.button("重新测评"):
         st.session_state.answers = ["从不"] * 15
         st.session_state.submitted = False
-        st.experimental_rerun()
+        st.rerun()
 
 
 

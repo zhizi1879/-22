@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 import streamlit as st
 import plotly.graph_objects as go
 import time
@@ -100,7 +102,7 @@ def show_home():
     cols = st.columns(3)
     for idx, item in enumerate(modules):
         with cols[idx % 3]:
-            # 纯HTML+CSS，无内联JS（方案B）
+            # 自定义卡片样式
             st.markdown(f"""
             <div style="
                 background-color: {item['color']};
@@ -109,7 +111,10 @@ def show_home():
                 box-shadow: 0 4px 12px rgba(0,0,0,0.08);
                 text-align: center;
                 margin-bottom: 20px;
-            ">
+                transition: transform 0.2s ease;
+            "
+            onmouseover="this.style.transform='translateY(-5px)'"
+            onmouseout="this.style.transform='translateY(0)'">
                 <div style="font-size: 2.8em; margin-bottom: 12px;">{item['icon']}</div>
                 <div style="font-size: 1.2em; font-weight: 600; color: #1f2937; margin-bottom: 8px;">{item['title']}</div>
                 <div style="font-size: 0.9em; color: #4b5563; line-height: 1.5;">{item['desc']}</div>
